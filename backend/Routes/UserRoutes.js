@@ -9,7 +9,14 @@ router.post('/register',[
     body('fullname.firstName').isLength({min:3}).withMessage('First name must be 3 at least chararcters'),
     body('password').isLength({min:6}).withMessage('Password must be at least 6 characters long')
 ],
-userControllers.registerUser)
+userControllers.registerUser
+);
+
+router.post('/login',[
+    body('email').isEmail().withMessage('Invalid Email'),
+    body('password').isLength({min:6}).withMessage('Password must be at least 6 characters long')
+],
+userControllers.loginUser)
 
 
 
